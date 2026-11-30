@@ -29,4 +29,4 @@ python main.py
 python -m unittest discover -s tests -v
 python benchmark.py
 ```
-Requires Python 3.8+; `matplotlib` for charts, `reportlab` only for the report.
+Requires Python 3.8+; `matplotlib` for charts.
