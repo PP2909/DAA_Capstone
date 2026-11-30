@@ -1,0 +1,76 @@
+======================================================================
+SMART COURIER PLANNER - DEMO
+======================================================================
+Graph: 10 nodes, 15 edges | Van capacity: 20 kg
+
+INPUT PARCELS (arrival order)
+ ID  kg prio deadline  dest value
+  1   5    5       4h     4    70
+  2   8    3      10h     6    44
+  3   3    4       6h     2    58
+  4   6    2      24h     5    20
+  5   4    5       3h     9    71
+  6   7    1      48h     8    10
+  7   2    3      12h     1    42
+  8   9    4       8h     7    56
+  9   5    2      20h     3    24
+ 10   4    3      16h     9    38
+
+PHASE 2a - SORTED BY PRIORITY (desc) THEN DEADLINE (asc)  [Merge Sort]
+  order: [5, 1, 3, 8, 2, 7, 10, 9, 4, 6]
+
+PHASE 2b - KNAPSACK DP TABLE (rows = first i parcels, columns = capacity 0..20)
+      cap:   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+     none:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+       P5:   0   0   0   0  71  71  71  71  71  71  71  71  71  71  71  71  71  71  71  71  71
+       P1:   0   0   0   0  71  71  71  71  71 141 141 141 141 141 141 141 141 141 141 141 141
+       P3:   0   0   0  58  71  71  71 129 129 141 141 141 199 199 199 199 199 199 199 199 199
+       P8:   0   0   0  58  71  71  71 129 129 141 141 141 199 199 199 199 199 199 199 199 199
+       P2:   0   0   0  58  71  71  71 129 129 141 141 141 199 199 199 199 199 199 199 199 243
+       P7:   0   0  42  58  71 100 113 129 129 171 171 183 199 199 241 241 241 241 241 241 243
+      P10:   0   0  42  58  71 100 113 129 129 171 171 183 199 209 241 241 241 241 279 279 279
+       P9:   0   0  42  58  71 100 113 129 129 171 171 183 199 209 241 241 241 241 279 279 279
+       P4:   0   0  42  58  71 100 113 129 129 171 171 183 199 209 241 241 241 241 279 279 279
+       P6:   0   0  42  58  71 100 113 129 129 171 171 183 199 209 241 241 241 241 279 279 279
+
+  Best value = 279, load = 18/20 kg
+  Selected parcels: [5, 1, 3, 7, 10]
+  Left for next trip: [8, 2, 9, 4, 6]
+  (Greedy ratio heuristic would give value 279 with parcels [7, 3, 5, 1, 10])
+
+PHASE 3a - DIJKSTRA SHORTEST PATHS FROM WAREHOUSE
+  0 -> 1 (Janakpuri):   7.0 km via 0 -> 1
+  0 -> 2 (Rajouri Garden):  12.0 km via 0 -> 1 -> 2
+  0 -> 4 (Connaught Place):  22.0 km via 0 -> 1 -> 2 -> 3 -> 4
+  0 -> 9 (Hauz Khas):  17.0 km via 0 -> 8 -> 9
+
+PHASE 3b - PAIRWISE SHORTEST-DISTANCE MATRIX (stops + depot)
+           0     1     2     4     9
+    0:   0.0   7.0  12.0  22.0  17.0
+    1:   7.0   0.0   5.0  15.0  12.0
+    2:  12.0   5.0   0.0  10.0  10.0
+    4:  22.0  15.0  10.0   0.0   9.0
+    9:  17.0  12.0  10.0   9.0   0.0
+
+PHASE 3c - NEAREST-NEIGHBOUR TSP ROUTE
+  stop order : Warehouse (Dwarka) -> Janakpuri -> Rajouri Garden -> Connaught Place -> Hauz Khas -> Warehouse (Dwarka)
+  node order : [0, 1, 2, 4, 9, 0]
+  route length (NN)       : 48.0 km
+  full road path: [0, 1, 2, 3, 4, 9, 8, 0]
+  optimal (brute force)   : 48.0 km  -> NN is 1.00x optimal
+  after 2-opt improvement : 48.0 km
+
+DEADLINE CHECK (van speed 40 km/h)
+  parcel  7 at Janakpuri        ETA 0.17 h, deadline 12 h -> OK
+  parcel  3 at Rajouri Garden   ETA 0.30 h, deadline  6 h -> OK
+  parcel  1 at Connaught Place  ETA 0.55 h, deadline  4 h -> OK
+  parcel  5 at Hauz Khas        ETA 0.78 h, deadline  3 h -> OK
+  parcel 10 at Hauz Khas        ETA 0.78 h, deadline 16 h -> OK
+
+ALL PARCELS NEED 3 TRIP(S):
+  Trip 1: parcels [5, 1, 3, 7, 10], load 18 kg, route [0, 1, 2, 4, 9, 0], length 48.0 km
+  Trip 2: parcels [8, 2], load 17 kg, route [0, 6, 7, 0], length 42.0 km
+  Trip 3: parcels [9, 4, 6], load 18 kg, route [0, 8, 5, 3, 0], length 52.0 km
+
+STEP TIMINGS (this trip, seconds): {'sort': '0.000021', 'knapsack': '0.000024', 'dijkstra': '0.000039', 'nn_tsp': '0.000011'}
+Saved outputs/route_map.png

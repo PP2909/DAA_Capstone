@@ -1,0 +1,18 @@
+test_dijkstra_matches_floyd_warshall (test_planner.TestGraph.test_dijkstra_matches_floyd_warshall) ... ok
+test_path_length_equals_distance (test_planner.TestGraph.test_path_length_equals_distance) ... ok
+test_dp_matches_brute_force (test_planner.TestKnapsack.test_dp_matches_brute_force) ... ok
+test_greedy_never_beats_dp (test_planner.TestKnapsack.test_greedy_never_beats_dp) ... ok
+test_nothing_fits (test_planner.TestKnapsack.test_nothing_fits) ... ok
+test_trip_respects_capacity_and_all_trips_cover_parcels (test_planner.TestPipeline.test_trip_respects_capacity_and_all_trips_cover_parcels) ... ok
+test_full_path_is_connected_walk (test_planner.TestRoute.test_full_path_is_connected_walk) ... ok
+test_nn_not_better_than_optimal (test_planner.TestRoute.test_nn_not_better_than_optimal) ... ok
+test_nn_visits_every_stop_once_and_returns (test_planner.TestRoute.test_nn_visits_every_stop_once_and_returns) ... ok
+test_two_opt_never_worse (test_planner.TestRoute.test_two_opt_never_worse) ... ok
+test_all_sorts_agree_with_python_sorted (test_planner.TestSorting.test_all_sorts_agree_with_python_sorted) ... ok
+test_empty_and_single (test_planner.TestSorting.test_empty_and_single) ... ok
+test_merge_sort_is_stable (test_planner.TestSorting.test_merge_sort_is_stable) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.050s
+
+OK

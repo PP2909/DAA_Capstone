@@ -1,0 +1,15 @@
+sort n=100: merge=0.12ms, quick=0.19ms, insertion=0.29ms
+sort n=500: merge=0.72ms, quick=0.89ms, insertion=6.72ms
+sort n=1000: merge=1.63ms, quick=1.71ms, insertion=29.18ms
+sort n=2000: merge=3.53ms, quick=3.33ms, insertion=119.40ms
+sort n=5000: merge=9.85ms, quick=7.74ms, insertion=744.58ms
+knapsack by n: ['0.2ms', '0.5ms', '0.9ms', '2.2ms', '4.5ms', '8.8ms']
+knapsack by W: ['0.7ms', '1.3ms', '2.7ms', '9.3ms', '22.5ms', '52.3ms']
+dijkstra: ['0.0ms', '0.3ms', '0.7ms', '1.8ms', '6.4ms']
+nn: ['0.01ms', '0.09ms', '0.31ms', '1.36ms', '10.27ms', '38.79ms']
+2opt: ['0.0ms', '0.5ms', '2.9ms', '19.2ms']
+quality: {'mean': 1.0895030576669016, 'max': 1.291222938158401, 'min': 1.0, 'n_instances': 40, 'stops': 8} {'mean': 14.540437143270786, 'max': 25.117270487568632, 'stops': 50} {'mean': 0.9193013324066137, 'max': 6.976744186046512, 'instances_greedy_worse': 101, 'n_instances': 200}
+Small (20 parcels, 30 nodes) {'timings': {'sort': 2.098200000233419e-05, 'knapsack': 0.00010658600000112983, 'dijkstra': 0.00020921899999848392, 'nn_tsp': 1.1468000003844736e-05}, 'stops': 12, 'chosen': 16, 'value': 675, 'load': 93, 'length': 585.64, 'all_trips': 2, 'all_trips_seconds': 0.0005212130000060711}
+Medium (300 parcels, 300 nodes) {'timings': {'sort': 0.0004416929999990771, 'knapsack': 0.0013115620000050399, 'dijkstra': 0.007668329000004803, 'nn_tsp': 9.263799999814637e-05}, 'stops': 42, 'chosen': 44, 'value': 2076, 'load': 100, 'length': 1024.1, 'all_trips': 24, 'all_trips_seconds': 0.0794116320000029}
+Large (3000 parcels, 2000 nodes) {'timings': {'sort': 0.005928144999998608, 'knapsack': 0.014679332999996575, 'dijkstra': 0.1778855450000023, 'nn_tsp': 0.0006654549999964843}, 'stops': 95, 'chosen': 100, 'value': 5071, 'load': 100, 'length': 1518.23, 'all_trips': 238, 'all_trips_seconds': 9.19851251}
+charts saved
